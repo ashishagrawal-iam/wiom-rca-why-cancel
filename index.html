@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="hi" data-lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ग्राहक रद्द क्यों करते हैं? — Wiom Install Funnel RCA</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="light"]{
+  --bg:#fafafa;--surface:#ffffff;--surface-2:#f3f3f3;
+  --text:#0f0f0f;--text-muted:#5f5f5f;--text-soft:#888;
+  --pink:#D9008D;--pink-light:#FFF0F7;--pink-soft:#FCE4F0;
+  --border:#e8e8e8;--border-strong:#d0d0d0;
+  --red:#E53935;--orange:#FF9800;--green:#43A047;--blue:#1E88E5;--gray:#999;
+  --shadow:0 1px 3px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0a;--surface:#161616;--surface-2:#1f1f1f;
+  --text:#f5f5f5;--text-muted:#a0a0a0;--text-soft:#666;
+  --pink:#FF1FA5;--pink-light:#2a0818;--pink-soft:#3a0e22;
+  --border:#262626;--border-strong:#333;
+  --red:#FF5252;--orange:#FFB74D;--green:#66BB6A;--blue:#42A5F5;--gray:#777;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter','Noto Sans Devanagari',-apple-system,Segoe UI,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;
+  transition:background .3s ease,color .3s ease;
+}
+:root[data-lang="hi"] body{font-family:'Noto Sans Devanagari','Inter',Arial,sans-serif}
+[data-lang="hi"] [data-en]{display:none !important}
+[data-lang="en"] [data-hi]{display:none !important}
+
+/* === STICKY TOPBAR === */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:14px 24px;display:flex;justify-content:space-between;align-items:center;
+}
+:root[data-theme="dark"] .topbar{background:rgba(10,10,10,.85)}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--pink);letter-spacing:1px}
+.brand-dot{width:8px;height:8px;background:var(--pink);border-radius:50%;box-shadow:0 0 12px var(--pink)}
+.brand-meta{font-size:11px;color:var(--text-soft);font-weight:500;letter-spacing:.3px;margin-left:8px}
+.toggles{display:flex;gap:8px;align-items:center}
+.toggle-group{display:flex;background:var(--surface-2);border-radius:24px;padding:3px;border:1px solid var(--border)}
+.toggle-btn{
+  background:transparent;border:none;color:var(--text-muted);
+  padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;
+  font-weight:700;transition:all .2s;font-family:inherit;
+}
+.toggle-btn.active{background:var(--pink);color:#fff;box-shadow:0 2px 8px rgba(217,0,141,.3)}
+.theme-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:all .2s;
+}
+.theme-btn:hover{border-color:var(--pink);transform:rotate(20deg)}
+
+/* === STORY CONTAINER === */
+.story{max-width:760px;margin:0 auto;padding:0 24px}
+.section{padding:90px 0 50px;border-bottom:1px solid var(--border);position:relative}
+.section:last-of-type{border-bottom:none}
+
+.eyebrow{
+  display:inline-block;font-size:11px;font-weight:800;color:var(--pink);
+  text-transform:uppercase;letter-spacing:1.8px;margin-bottom:14px;
+  padding:6px 14px;background:var(--pink-light);border-radius:20px;
+}
+h1{font-size:42px;font-weight:800;line-height:1.15;margin-bottom:18px;letter-spacing:-.5px}
+h2{font-size:32px;font-weight:800;line-height:1.2;margin-bottom:14px;letter-spacing:-.3px}
+h3{font-size:22px;font-weight:700;margin-bottom:10px}
+.lead{font-size:19px;color:var(--text-muted);line-height:1.65;margin-bottom:8px}
+p{font-size:16px;color:var(--text-muted);line-height:1.7}
+strong{color:var(--text);font-weight:700}
+
+/* === BIG NUMBER FOCUS === */
+.focus-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:36px 32px;margin:30px 0;box-shadow:var(--shadow);text-align:center;
+}
+.focus-card .super{font-size:13px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.focus-card .num{font-size:88px;font-weight:800;color:var(--pink);line-height:1;letter-spacing:-2px}
+.focus-card .label{font-size:16px;color:var(--text);font-weight:600;margin-top:10px}
+.focus-card .sub{font-size:13px;color:var(--text-soft);margin-top:6px}
+
+/* Funnel split bar */
+.split-bar{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:24px 0 12px;box-shadow:var(--shadow)}
+.split-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:6px}
+.split-seg .n{font-size:18px;font-weight:800;line-height:1}
+.split-seg .l{font-size:10px;font-weight:600;opacity:.95;margin-top:3px;text-align:center}
+.split-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin-top:14px}
+.split-legend .item{display:flex;align-items:center;gap:8px;color:var(--text-muted);padding:6px 12px;background:var(--surface-2);border-radius:20px}
+.split-legend .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.split-legend .item.focus{background:var(--pink-light);color:var(--pink);font-weight:700}
+
+/* === JOURNEY TIMELINE === */
+.journey{margin:30px 0;position:relative}
+.j-step{
+  display:flex;gap:18px;padding:18px 0;
+  border-left:2px dashed var(--border-strong);
+  padding-left:30px;margin-left:14px;position:relative;
+}
+.j-step::before{
+  content:'';position:absolute;left:-9px;top:26px;width:18px;height:18px;
+  background:var(--surface);border:3px solid var(--pink);border-radius:50%;
+  box-shadow:0 0 0 4px var(--bg);
+}
+.j-step.start::before{background:var(--pink);border-color:var(--pink)}
+.j-step.success::before{background:var(--green);border-color:var(--green)}
+.j-step.drop::before{border-color:var(--red);background:var(--surface)}
+.j-step:last-child{border-left-color:transparent}
+.j-content{flex:1}
+.j-stage{font-weight:700;font-size:16px;margin-bottom:4px;color:var(--text)}
+.j-msg{font-size:13px;color:var(--text-soft);font-style:italic;margin-top:6px;padding:8px 12px;background:var(--surface-2);border-radius:8px;display:inline-block}
+.j-drop{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pink-light);color:var(--pink);
+  font-size:13px;font-weight:700;padding:6px 14px;border-radius:20px;margin-top:8px;
+}
+.j-drop .x{font-size:16px}
+
+/* === ROOT CAUSE STORY CARD === */
+.cause{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:40px 36px;margin:32px 0;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.cause::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pink);
+}
+.cause.c2::before{background:var(--orange)}
+.cause.c3::before{background:var(--blue)}
+.cause.c4::before{background:var(--gray)}
+
+.cause-rank{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;color:#fff;background:var(--pink);
+  padding:6px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;
+}
+.c2 .cause-rank{background:var(--orange)}
+.c3 .cause-rank{background:var(--blue)}
+.c4 .cause-rank{background:var(--gray)}
+
+.cause h2{margin-top:14px;margin-bottom:6px}
+.cause-sub{font-size:15px;color:var(--text-muted);margin-bottom:20px}
+
+/* Verbatim — what they actually say */
+.verbatim{
+  font-size:22px;font-weight:600;color:var(--text);
+  padding:24px 28px;background:var(--pink-light);border-radius:16px;
+  border-left:5px solid var(--pink);margin:24px 0;line-height:1.5;
+  position:relative;
+}
+.c2 .verbatim{border-left-color:var(--orange);background:#FFF5E6}
+:root[data-theme="dark"] .c2 .verbatim{background:#2a1d05}
+.c3 .verbatim{border-left-color:var(--blue);background:#E8F2FC}
+:root[data-theme="dark"] .c3 .verbatim{background:#0a1a2a}
+.c4 .verbatim{border-left-color:var(--gray);background:var(--surface-2)}
+.verbatim::before{content:'\201C';font-size:50px;color:var(--pink);opacity:.3;position:absolute;top:-8px;left:14px;font-family:Georgia,serif}
+.c2 .verbatim::before{color:var(--orange)}
+.c3 .verbatim::before{color:var(--blue)}
+.c4 .verbatim::before{color:var(--gray)}
+.verbatim-attr{font-size:12px;color:var(--text-soft);margin-top:8px;font-style:normal;font-weight:500;display:block}
+
+/* Stat headline */
+.cause-stat{
+  display:flex;align-items:baseline;gap:18px;margin:24px 0 18px;
+  padding:22px 26px;background:var(--surface-2);border-radius:14px;flex-wrap:wrap;
+}
+.cause-stat .big{font-size:56px;font-weight:800;color:var(--pink);line-height:.9;letter-spacing:-2px}
+.c2 .cause-stat .big{color:var(--orange)}
+.c3 .cause-stat .big{color:var(--blue)}
+.c4 .cause-stat .big{color:var(--gray)}
+.cause-stat .meta{font-size:14px;color:var(--text-muted);line-height:1.5;flex:1;min-width:200px}
+.cause-stat .meta strong{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+
+/* Symptoms grid */
+.section-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-soft);margin:24px 0 12px}
+.symptoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.symptom{padding:18px;background:var(--bg);border-radius:14px;border:1px solid var(--border)}
+.symptom .s-num{font-size:28px;font-weight:800;color:var(--pink);line-height:1}
+.c2 .symptom .s-num{color:var(--orange)}
+.c3 .symptom .s-num{color:var(--blue)}
+.c4 .symptom .s-num{color:var(--gray)}
+.symptom .s-name{font-size:13px;font-weight:700;color:var(--text);margin-top:8px}
+.symptom .s-desc{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+
+/* Funnel impact */
+.impact{
+  margin:22px 0;padding:16px 20px;background:var(--surface-2);
+  border-radius:12px;display:flex;gap:14px;align-items:center;
+  border:1px solid var(--border);
+}
+.impact-icon{font-size:22px;flex-shrink:0}
+.impact-text{font-size:13px;color:var(--text-muted);line-height:1.55}
+.impact-text strong{color:var(--pink)}
+.c2 .impact-text strong{color:var(--orange)}
+.c3 .impact-text strong{color:var(--blue)}
+
+/* Why chain */
+.why{margin:24px 0;padding:24px;background:var(--bg);border-radius:16px;border:1px dashed var(--border-strong)}
+.why-step{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.why-step .arrow{color:var(--pink);font-weight:800;flex-shrink:0;font-size:18px}
+.c2 .why-step .arrow{color:var(--orange)}
+.c3 .why-step .arrow{color:var(--blue)}
+.why-step .text{font-size:14px;color:var(--text);line-height:1.65}
+.why-root{
+  margin-top:14px;padding:18px 20px;background:var(--surface);
+  border-radius:12px;border-left:5px solid var(--text);
+}
+.why-root .label{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--pink);letter-spacing:1.2px}
+.c2 .why-root .label{color:var(--orange)}
+.c3 .why-root .label{color:var(--blue)}
+.why-root .text{font-size:15px;font-weight:700;color:var(--text);margin-top:6px;line-height:1.55}
+
+/* Section nav (TOC) */
+.toc{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:18px 22px;margin:24px 0;
+}
+.toc-h{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-soft);letter-spacing:1.2px;margin-bottom:12px}
+.toc ol{list-style:none;counter-reset:toc;display:flex;flex-direction:column;gap:8px}
+.toc li{counter-increment:toc;display:flex;gap:12px;align-items:center}
+.toc li::before{
+  content:counter(toc);width:24px;height:24px;background:var(--pink-light);color:var(--pink);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;
+}
+.toc a{color:var(--text);text-decoration:none;font-size:14px;font-weight:600;transition:color .2s}
+.toc a:hover{color:var(--pink)}
+
+/* Closing */
+.closing{text-align:center;padding:60px 24px 80px}
+.closing h2{margin-bottom:12px}
+.closing p{max-width:540px;margin:0 auto}
+.signature{font-size:12px;color:var(--text-soft);margin-top:32px;font-style:italic}
+
+/* Reading progress */
+.progress{
+  position:fixed;top:0;left:0;height:3px;background:var(--pink);
+  z-index:200;width:0%;transition:width .1s;
+}
+
+@media(max-width:640px){
+  h1{font-size:30px}
+  h2{font-size:24px}
+  .lead{font-size:16px}
+  .topbar{padding:12px 16px}
+  .brand-meta{display:none}
+  .story{padding:0 18px}
+  .section{padding:60px 0 40px}
+  .cause{padding:28px 22px}
+  .focus-card{padding:28px 20px}
+  .focus-card .num{font-size:64px}
+  .verbatim{font-size:18px;padding:22px 24px}
+  .cause-stat .big{font-size:42px}
+  .symptoms{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    WIOM RCA
+    <span class="brand-meta" data-hi>थीम 4 · अप्रैल 2026</span>
+    <span class="brand-meta" data-en>Theme 4 · April 2026</span>
+  </div>
+  <div class="toggles">
+    <div class="toggle-group">
+      <button class="toggle-btn active" id="lang-hi" onclick="setLang('hi')">हिंदी</button>
+      <button class="toggle-btn" id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<div class="story">
+
+  <!-- ============ 1. OBJECTIVE ============ -->
+  <section class="section" id="objective">
+    <div class="eyebrow">
+      <span data-hi>उद्देश्य</span><span data-en>Objective</span>
+    </div>
+    <h1>
+      <span data-hi>ग्राहक खुद बुकिंग रद्द क्यों कर रहे हैं?</span>
+      <span data-en>Why are customers actively cancelling?</span>
+    </h1>
+    <p class="lead" data-hi>
+      यह किसी पर दोष लगाने की बात नहीं है। हमें यह समझना है कि हमारे सिस्टम में कहाँ कमी रह जाती है — ताकि उसे ठीक किया जा सके। हर बात डेटा से। हर बात ग्राहक की अपनी आवाज़ से।
+    </p>
+    <p class="lead" data-en>
+      This isn't about who to blame. It's about finding where our system is failing — so we can fix it. Backed by data. Grounded in what customers actually say.
+    </p>
+
+    <div class="toc">
+      <div class="toc-h" data-hi>इस पेज पर क्या है</div>
+      <div class="toc-h" data-en>On this page</div>
+      <ol>
+        <li><a href="#focus" data-hi>हम किन ग्राहकों की बात कर रहे हैं</a><a href="#focus" data-en>Who we're focusing on</a></li>
+        <li><a href="#journey" data-hi>journey में कहाँ रद्द होते हैं</a><a href="#journey" data-en>Where in the journey they cancel</a></li>
+        <li><a href="#cause1" data-hi>वजह 1 — इंस्टॉल हुआ ही नहीं</a><a href="#cause1" data-en>Cause 1 — Service didn't happen</a></li>
+        <li><a href="#cause2" data-hi>वजह 2 — किसी से सही जवाब नहीं मिला</a><a href="#cause2" data-en>Cause 2 — No clear answer from anyone</a></li>
+        <li><a href="#cause3" data-hi>वजह 3 — दाम का झटका</a><a href="#cause3" data-en>Cause 3 — Price shock</a></li>
+        <li><a href="#cause4" data-hi>वजह 4 — बाद में पता चला, लग ही नहीं सकता</a><a href="#cause4" data-en>Cause 4 — Found out later it can't be installed</a></li>
+        <li><a href="#close" data-hi>निष्कर्ष</a><a href="#close" data-en>The takeaway</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 2. WHO WE'RE FOCUSING ON ============ -->
+  <section class="section" id="focus">
+    <div class="eyebrow">
+      <span data-hi>पहला कदम</span><span data-en>Step 1</span>
+    </div>
+    <h2 data-hi>1,764 में से, 579 ग्राहकों पर हमारा ध्यान है</h2>
+    <h2 data-en>Out of 1,764, we're focusing on 579 customers</h2>
+
+    <p data-hi style="margin-top:14px">
+      अप्रैल में <strong>1,764 ग्राहकों ने ₹100 की बुकिंग फ़ीस</strong> दी। इनमें से कुछ रद्द सिस्टम ने खुद किए, कुछ का initiator tag खाली है, और कुछ ने <strong>खुद बुकिंग रद्द की</strong>। हमारा सारा ध्यान उन्हीं पर है — क्योंकि उनकी बात से ही असली कमी पता चलती है।
+    </p>
+    <p data-en style="margin-top:14px">
+      In April, <strong>1,764 customers paid the ₹100 booking fee</strong>. Some were auto-cancelled by the system, some had no initiator tag, and the rest <strong>actively chose to cancel</strong>. We're focused only on the active cancellers — because that's where the real signal is.
+    </p>
+
+    <div class="split-bar">
+      <div class="split-seg" style="width:47.4%;background:#999"><div class="n">836</div><div class="l" data-hi>auto-cancel</div><div class="l" data-en>auto-cancel</div></div>
+      <div class="split-seg" style="width:19.8%;background:#bbb"><div class="n">349</div><div class="l" data-hi>initiator खाली</div><div class="l" data-en>blank initiator</div></div>
+      <div class="split-seg" style="width:32.8%;background:var(--pink)"><div class="n">579</div><div class="l" data-hi>खुद रद्द किया</div><div class="l" data-en>self-cancelled</div></div>
+    </div>
+    <div class="split-legend">
+      <div class="item"><div class="dot" style="background:#999"></div><span data-hi>836 — सिस्टम ने खुद रद्द किए (cops_unserviceable)</span><span data-en>836 — auto-cancelled by system</span></div>
+      <div class="item"><div class="dot" style="background:#bbb"></div><span data-hi>349 — initiator tag खाली है</span><span data-en>349 — blank initiator</span></div>
+      <div class="item focus"><div class="dot" style="background:var(--pink)"></div><span data-hi>579 — हमारा focus</span><span data-en>579 — our focus</span></div>
+    </div>
+
+    <div class="focus-card">
+      <div class="super" data-hi>हमारा focus</div>
+      <div class="super" data-en>Our focus</div>
+      <div class="num">579</div>
+      <div class="label" data-hi>ग्राहक जिन्होंने खुद बुकिंग रद्द की</div>
+      <div class="label" data-en>customers who actively chose to cancel</div>
+      <div class="sub" data-hi>हर एक की chat journey end-to-end पढ़ी गई · 50+ CC और partner call सुनी गईं</div>
+      <div class="sub" data-en>Every chat journey read end-to-end · 50+ CC and partner calls listened to</div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHERE IN JOURNEY ============ -->
+  <section class="section" id="journey">
+    <div class="eyebrow">
+      <span data-hi>journey में कहाँ</span><span data-en>Where in the journey</span>
+    </div>
+    <h2 data-hi>ग्राहक किस stage पर रद्द कर देते हैं?</h2>
+    <h2 data-en>At which stage do customers actually cancel?</h2>
+    <p class="lead" data-hi>booking से installation तक की journey में हर stage पर कितने ग्राहक रद्द होते हैं — और chatbot उस वक़्त उनसे क्या कह रहा होता है।</p>
+    <p class="lead" data-en>The booking-to-install journey, with cancel drops at every stage and the chatbot message at each step.</p>
+
+    <div class="journey">
+
+      <div class="j-step start">
+        <div class="j-content">
+          <div class="j-stage" data-hi>booking फ़ीस paid · ₹100</div>
+          <div class="j-stage" data-en>Booking fee paid · ₹100</div>
+          <div class="j-msg" data-hi>579 ग्राहकों ने यहाँ से शुरुआत की</div>
+          <div class="j-msg" data-en>579 customers start here</div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>G2 serviceability check</div>
+          <div class="j-stage" data-en>G2 serviceability check</div>
+          <div class="j-msg" data-hi>"फ़िलहाल हम आपके area में available नहीं हैं। दूसरा location try करें या cancel करें।"</div>
+          <div class="j-msg" data-en>"We're not currently available at your location. Try a different location, or cancel."</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>19 रद्द · 3%</span><span data-en>19 cancelled · 3%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>booking confirmed</div>
+          <div class="j-stage" data-en>Booking confirmed</div>
+          <div class="j-msg" data-hi>"आपकी booking confirm हो गई है। Wiom से setup time confirm करने के लिए call आ सकती है।"</div>
+          <div class="j-msg" data-en>"Your booking is confirmed. Wiom may call to confirm setup time."</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>9 रद्द · 2%</span><span data-en>9 cancelled · 2%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>partner matching</div>
+          <div class="j-stage" data-en>Partner matching</div>
+          <div class="j-msg" data-hi>"अभी कोई engineer available नहीं है। दोबारा address share करें या cancel करें।"</div>
+          <div class="j-msg" data-en>"No engineer currently available. Share address again, or cancel."</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>124 रद्द · 21%</span><span data-en>124 cancelled · 21%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>slot confirm हुआ</div>
+          <div class="j-stage" data-en>Slot proposed & confirmed</div>
+          <div class="j-msg" data-hi>"क्या [तारीख] आपके लिए ठीक है?" → ग्राहक हाँ कहता है → "आपका slot confirm हो गया"</div>
+          <div class="j-msg" data-en>"Does [date] work for you?" → Customer confirms → "Your slot is confirmed"</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>27 रद्द · 5%</span><span data-en>27 cancelled · 5%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>partner ने decline किया</div>
+          <div class="j-stage" data-en>Partner declined</div>
+          <div class="j-msg" data-hi>"engineer available नहीं है, कोई और ढूँढ रहे हैं।" — साथ में cancel CTA</div>
+          <div class="j-msg" data-en>"Engineer not available, looking for another." — Cancel CTA shown</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>97 रद्द · 17%</span><span data-en>97 cancelled · 17%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>slot breach · tech assigned नहीं हुआ</div>
+          <div class="j-stage" data-en>Slot breach · no tech assigned</div>
+          <div class="j-msg" data-hi>"technical reasons की वजह से देर हो रही है, please wait।"</div>
+          <div class="j-msg" data-en>"Technical reasons, taking longer. Please wait."</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>34 रद्द · 6%</span><span data-en>34 cancelled · 6%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>tech assigned, पर कुछ हुआ ही नहीं</div>
+          <div class="j-stage" data-en>Tech assigned, but no action yet</div>
+          <div class="j-msg" data-hi>tech का नाम दिख गया, पर कोई contact नहीं हुआ</div>
+          <div class="j-msg" data-en>Tech name shown, but no contact happened</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>80 रद्द · 14%</span><span data-en>80 cancelled · 14%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>slot breach · tech ही नहीं आया <strong style="color:var(--red)">(सबसे बड़ा drop)</strong></div>
+          <div class="j-stage" data-en>Slot breach · tech no-show <strong style="color:var(--red)">(biggest single drop)</strong></div>
+          <div class="j-msg" data-hi>"technical reasons की वजह से देर हो रही है।"</div>
+          <div class="j-msg" data-en>"Due to technical reasons, taking longer."</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>125 रद्द · 22%</span><span data-en>125 cancelled · 22%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step drop">
+        <div class="j-content">
+          <div class="j-stage" data-hi>security deposit · ₹300</div>
+          <div class="j-stage" data-en>Security deposit · ₹300</div>
+          <div class="j-msg" data-hi>tech पहुँचने के बाद app पर ₹300 का prompt दिखता है</div>
+          <div class="j-msg" data-en>₹300 deposit prompted on app after tech arrives</div>
+          <div class="j-drop"><span class="x">×</span><span data-hi>32 रद्द · 6%</span><span data-en>32 cancelled · 6%</span></div>
+        </div>
+      </div>
+
+      <div class="j-step success">
+        <div class="j-content">
+          <div class="j-stage" data-hi>installation complete</div>
+          <div class="j-stage" data-en>Installation complete</div>
+          <div class="j-msg" data-hi>334 में से सिर्फ़ 40 के घर तक tech पहुँचा (12%)</div>
+          <div class="j-msg" data-en>Only 40 of 334 assigned techs actually arrived (12%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact" style="margin-top:30px;background:var(--pink-light);border-color:var(--pink-soft)">
+      <div class="impact-icon">💡</div>
+      <div class="impact-text" data-hi><strong>एक बात जो साफ़ दिखती है:</strong> tech assign होने के बाद उसका न आना — 125 रद्द (22%) — सबसे बड़ा single drop है। इसमें partner declines (97) और zero partner interest (124) मिला दें तो supply-side की कमी से कुल 60% रद्दीकरण होते हैं।</div>
+      <div class="impact-text" data-en><strong>One thing stands out:</strong> tech assigned but no-show — 125 cancellations (22%) — is the biggest single drop. Add partner declines (97) and zero partner interest (124), and supply-side failures account for 60% of all cancellations.</div>
+    </div>
+  </section>
+
+  <!-- ============ CAUSE 1 ============ -->
+  <section class="section" id="cause1">
+    <div class="cause">
+      <div class="cause-rank">
+        <span data-hi>वजह 1 · सबसे बड़ी</span>
+        <span data-en>Cause 1 · Biggest</span>
+      </div>
+      <h2 data-hi>इंस्टॉल हुआ ही नहीं</h2>
+      <h2 data-en>The install simply didn't happen</h2>
+      <div class="cause-sub" data-hi>हर 3 में से 2 ग्राहक — यही असली वजह है</div>
+      <div class="cause-sub" data-en>2 out of every 3 customers — this is the real story</div>
+
+      <div class="section-h" data-hi>ग्राहक क्या कहते हैं</div>
+      <div class="section-h" data-en>What customers actually say</div>
+      <div class="verbatim" data-hi>
+        कोई आया नहीं लगाने… बहुत wait कर लिया।
+        <span class="verbatim-attr">— अलग-अलग chat और CC calls में बार-बार</span>
+      </div>
+      <div class="verbatim" data-en>
+        Koi aaya nahi lagane… bohot wait kar liya.
+        <span class="verbatim-attr">— Repeatedly heard across chats and CC calls</span>
+      </div>
+
+      <div class="cause-stat">
+        <div class="big">~382</div>
+        <div class="meta">
+          <strong data-hi>579 में से 66% रद्दीकरण</strong>
+          <strong data-en>66% of 579 cancellations</strong>
+          <span data-hi>"delay" अलग-अलग ग्राहक के लिए अलग मतलब रखता है</span>
+          <span data-en>"delay" means different things for different customers</span>
+        </div>
+      </div>
+
+      <div class="section-h" data-hi>तीन अलग pattern दिखते हैं</div>
+      <div class="section-h" data-en>Three distinct patterns emerge</div>
+      <div class="symptoms">
+        <div class="symptom">
+          <div class="s-num">~90</div>
+          <div class="s-name" data-hi>जल्दी निकल गए</div>
+          <div class="s-name" data-en>Quick exiters</div>
+          <div class="s-desc" data-hi>12 घंटे के अंदर रद्द। कोई system failure नहीं। उम्मीद थी Jio/Airtel की तरह उसी दिन।</div>
+          <div class="s-desc" data-en>Cancelled within 12h. Zero failures. Expected same-day like Jio/Airtel.</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">~165</div>
+          <div class="s-name" data-hi>वादा टूटा</div>
+          <div class="s-name" data-en>Broken promise</div>
+          <div class="s-desc" data-hi>तारीख confirm थी, फिर भी tech नहीं आया। slot breach या partner decline।</div>
+          <div class="s-desc" data-en>Date was confirmed but tech didn't arrive. Slot breach or partner decline.</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">~127</div>
+          <div class="s-name" data-hi>थक गए, बार-बार</div>
+          <div class="s-name" data-en>Worn out by failure</div>
+          <div class="s-desc" data-hi>2+ failures। औसत wait 127 घंटे। हर fail के बाद वही loop।</div>
+          <div class="s-desc" data-en>2+ failures. Avg wait 127h. Routed back into the same loop each time.</div>
+        </div>
+      </div>
+
+      <div class="impact">
+        <div class="impact-icon">📍</div>
+        <div class="impact-text" data-hi>journey में जगह — <strong>partner matching से tech no-show तक</strong>। यही वो stretch है जहाँ ग्राहक सबसे ज़्यादा रद्द होते हैं।</div>
+        <div class="impact-text" data-en>Funnel stage — <strong>from partner matching through tech no-show</strong>. This is the stretch where most cancellations happen.</div>
+      </div>
+
+      <div class="why">
+        <div class="section-h" style="margin-top:0" data-hi>"क्यों?" — जब तक system design की कमी न मिले</div>
+        <div class="section-h" style="margin-top:0" data-en>"Why?" — until we hit a system design decision</div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों रद्द?</strong> ग्राहक wait करते-करते थक गए।</div><div class="text" data-en><strong>Why cancel?</strong> Customers got worn out from waiting.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों थके?</strong> या तो पहले से expectation सेट नहीं हुई, या वादा टूटा, या एक बार fail होने पर वही loop दोबारा शुरू हुआ।</div><div class="text" data-en><strong>Why worn out?</strong> Either expectation was never set upfront, or a promise broke, or every failure put them back in the same loop.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों वही loop?</strong> "fail हो चुके case" को हम पहचानते ही नहीं। हर fail के बाद ग्राहक को normal BAU में ही वापिस डाल देते हैं।</div><div class="text" data-en><strong>Why the same loop?</strong> A "failed case" isn't a recognised state. After every failure we route the customer back into normal BAU.</div></div>
+        <div class="why-root">
+          <div class="label" data-hi>system की कमी</div>
+          <div class="label" data-en>System design flaw</div>
+          <div class="text" data-hi>हमारे system में "fail हो चुका case" जैसी कोई पहचान नहीं है। कोई recovery workflow नहीं है — इसलिए हर ग्राहक हर बार पहली बार वाला treatment झेलता है।</div>
+          <div class="text" data-en>No notion of a "failed case" exists. There is no recovery workflow — so every customer keeps getting first-time treatment, every time.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAUSE 2 ============ -->
+  <section class="section" id="cause2">
+    <div class="cause c2">
+      <div class="cause-rank">
+        <span data-hi>वजह 2</span>
+        <span data-en>Cause 2</span>
+      </div>
+      <h2 data-hi>किसी से भी सही जवाब नहीं मिला</h2>
+      <h2 data-en>Nobody could give them a clear answer</h2>
+      <div class="cause-sub" data-hi>CC, bot, partner — तीनों के पास अलग-अलग जानकारी</div>
+      <div class="cause-sub" data-en>CC, bot, partner — three sources, three different answers</div>
+
+      <div class="section-h" data-hi>ग्राहक क्या कहते हैं</div>
+      <div class="section-h" data-en>What customers actually say</div>
+      <div class="verbatim" data-hi>
+        कोई मदद नहीं कर पा रहा।
+        <span class="verbatim-attr">— एक ग्राहक ने 47 बार CC को call किया</span>
+      </div>
+      <div class="verbatim" data-en>
+        Koi madad nahi kar paa raha.
+        <span class="verbatim-attr">— One customer called CC 47 times</span>
+      </div>
+
+      <div class="cause-stat">
+        <div class="big">412</div>
+        <div class="meta">
+          <strong data-hi>71% ग्राहकों ने कम से कम एक बार CC call की</strong>
+          <strong data-en>71% called CC at least once</strong>
+          <span data-hi>CC का save rate · <strong>0%</strong></span>
+          <span data-en>CC save rate · <strong>0%</strong></span>
+        </div>
+      </div>
+
+      <div class="section-h" data-hi>numbers जो चुभते हैं</div>
+      <div class="section-h" data-en>The numbers that hurt</div>
+      <div class="symptoms">
+        <div class="symptom">
+          <div class="s-num">412</div>
+          <div class="s-name" data-hi>CC को call</div>
+          <div class="s-name" data-en>Called CC</div>
+          <div class="s-desc" data-hi>कम से कम एक बार</div>
+          <div class="s-desc" data-en>At least once</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">183</div>
+          <div class="s-name" data-hi>5+ बार call</div>
+          <div class="s-name" data-en>Called 5+ times</div>
+          <div class="s-desc" data-hi>हार नहीं मानी</div>
+          <div class="s-desc" data-en>Refused to give up</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">39</div>
+          <div class="s-name" data-hi>CC ने खुद रद्द कराया</div>
+          <div class="s-name" data-en>CC asked to cancel</div>
+          <div class="s-desc" data-hi>क्योंकि CC के पास भी कोई जवाब नहीं था</div>
+          <div class="s-desc" data-en>Because even CC had no answer</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">75%</div>
+          <div class="s-name" data-hi>partner unreachable</div>
+          <div class="s-name" data-en>Partner unreachable</div>
+          <div class="s-desc" data-hi>तीसरा channel भी silent</div>
+          <div class="s-desc" data-en>The third channel is silent too</div>
+        </div>
+      </div>
+
+      <div class="impact">
+        <div class="impact-icon">📍</div>
+        <div class="impact-text" data-hi>journey में जगह — <strong>हर stage पर मौजूद</strong>। यह horizontal failure है — पूरी journey में ग्राहक information के लिए भटकते रहते हैं।</div>
+        <div class="impact-text" data-en>Funnel stage — <strong>present at every stage</strong>. This is a horizontal failure — customers chase information across the entire journey.</div>
+      </div>
+
+      <div class="why">
+        <div class="section-h" style="margin-top:0" data-hi>"क्यों?"</div>
+        <div class="section-h" style="margin-top:0" data-en>"Why?"</div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों रद्द?</strong> ग्राहक को अपनी booking की status ही नहीं समझ आ रही थी।</div><div class="text" data-en><strong>Why cancel?</strong> Customers couldn't understand the status of their own booking.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों नहीं समझ आ रही?</strong> CC, chatbot और tech — तीनों के पास अलग information है। partner-side updates customer-side पर real time में नहीं आते।</div><div class="text" data-en><strong>Why not?</strong> CC, chatbot and tech each see a different view. Partner-side updates don't sync back to customer-facing systems in real time.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>तो ग्राहक क्या करे?</strong> CC call करता है — CC सिर्फ़ status पढ़ सकता है, change नहीं कर सकता। save rate 0%।</div><div class="text" data-en><strong>So what does the customer do?</strong> Calls CC. CC can only read status, not change anything. Save rate 0%.</div></div>
+        <div class="why-root">
+          <div class="label" data-hi>system की कमी</div>
+          <div class="label" data-en>System design flaw</div>
+          <div class="text" data-hi>ग्राहक की install state का कोई <strong>single source of truth</strong> नहीं है। हर channel सिर्फ़ आधी कहानी देखता है — इसलिए कोई भी ग्राहक को पूरा सच नहीं बता पाता।</div>
+          <div class="text" data-en>There is no <strong>single source of truth</strong> for a customer's install state. Every channel sees a partial view — so nobody can give the customer a reliable answer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAUSE 3 ============ -->
+  <section class="section" id="cause3">
+    <div class="cause c3">
+      <div class="cause-rank">
+        <span data-hi>वजह 3</span>
+        <span data-en>Cause 3</span>
+      </div>
+      <h2 data-hi>दाम का झटका — आख़िरी moment पर</h2>
+      <h2 data-en>Price shock at the last moment</h2>
+      <div class="cause-sub" data-hi>tech घर पहुँच चुका है, और तब पता चलता है कि और ₹300 देने हैं</div>
+      <div class="cause-sub" data-en>Tech has arrived — and only now does ₹300 more show up</div>
+
+      <div class="section-h" data-hi>ग्राहक क्या कहते हैं</div>
+      <div class="section-h" data-en>What customers actually say</div>
+      <div class="verbatim" data-hi>
+        300 रुपय और देने पड़ेंगे? यह तो पहले नहीं पता था।
+        <span class="verbatim-attr">— SD stage पर रद्द करने वाले ग्राहक</span>
+      </div>
+      <div class="verbatim" data-en>
+        300 rupay aur dene padenge? Yeh toh pehle nahi pata tha.
+        <span class="verbatim-attr">— Customers cancelling at the SD stage</span>
+      </div>
+
+      <div class="cause-stat">
+        <div class="big">33</div>
+        <div class="meta">
+          <strong data-hi>SD stage पर रद्द — 6%</strong>
+          <strong data-en>Cancelled at SD stage — 6%</strong>
+          <span data-hi>23 ग्राहकों ने सीधे price को वजह बताया</span>
+          <span data-en>23 customers explicitly cited price</span>
+        </div>
+      </div>
+
+      <div class="section-h" data-hi>पूरा खर्चा कभी एक साथ नहीं बताया गया</div>
+      <div class="section-h" data-en>Total cost was never communicated upfront, in one place</div>
+      <div class="symptoms">
+        <div class="symptom">
+          <div class="s-num">₹100</div>
+          <div class="s-name" data-hi>booking फ़ीस</div>
+          <div class="s-name" data-en>Booking fee</div>
+          <div class="s-desc" data-hi>शुरुआत में लिया जाता है</div>
+          <div class="s-desc" data-en>Charged upfront</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">₹300</div>
+          <div class="s-name" data-hi>security deposit</div>
+          <div class="s-name" data-en>Security deposit</div>
+          <div class="s-desc" data-hi>tech पहुँचने पर पता चलता है</div>
+          <div class="s-desc" data-en>Discovered when tech arrives</div>
+        </div>
+        <div class="symptom">
+          <div class="s-num">+plan</div>
+          <div class="s-name" data-hi>monthly plan</div>
+          <div class="s-name" data-en>Monthly plan</div>
+          <div class="s-desc" data-hi>partner की call से ही पता चलता है</div>
+          <div class="s-desc" data-en>Often learnt from the partner call</div>
+        </div>
+      </div>
+
+      <div class="impact">
+        <div class="impact-icon">📍</div>
+        <div class="impact-text" data-hi>journey में जगह — <strong>SD stage</strong>। यह सबसे महंगा रद्दीकरण है — tech पहले ही ग्राहक के घर पहुँच चुका है।</div>
+        <div class="impact-text" data-en>Funnel stage — <strong>SD stage</strong>. This is the most expensive cancellation — the tech has already reached the customer's home.</div>
+      </div>
+
+      <div class="why">
+        <div class="section-h" style="margin-top:0" data-hi>"क्यों?"</div>
+        <div class="section-h" style="margin-top:0" data-en>"Why?"</div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों रद्द?</strong> ग्राहक को ऐसा लगा कि कीमत बीच में बढ़ गई।</div><div class="text" data-en><strong>Why cancel?</strong> Customer felt the price was increased mid-way.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों ऐसा लगा?</strong> ₹300 की SD तब पता चली जब ₹100 दे चुके थे और tech सामने था।</div><div class="text" data-en><strong>Why did it feel that way?</strong> The ₹300 SD became visible only after they'd paid ₹100 and the tech was at the door.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों इतनी देर से?</strong> pricing हर stage पर अलग-अलग टुकड़ों में दिखाई जाती है — कभी एक साथ ग्राहक से confirm नहीं कराई जाती।</div><div class="text" data-en><strong>Why so late?</strong> Pricing is shown in fragmented pieces across stages — never confirmed with the customer in one place.</div></div>
+        <div class="why-root">
+          <div class="label" data-hi>system की कमी</div>
+          <div class="label" data-en>System design flaw</div>
+          <div class="text" data-hi>upfront pricing पर एक भी active <strong>confirmation gate नहीं है</strong>। पूरी कीमत passive है, बार-बार नहीं दोहराई जाती — इसलिए ग्राहक को partner call से सच पता चलता है।</div>
+          <div class="text" data-en>There's no active <strong>upfront pricing confirmation gate</strong>. Total cost is shown passively, never repeated — so customers learn the real number from the partner call.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAUSE 4 ============ -->
+  <section class="section" id="cause4">
+    <div class="cause c4">
+      <div class="cause-rank">
+        <span data-hi>वजह 4 · cross-theme</span>
+        <span data-en>Cause 4 · Cross-theme</span>
+      </div>
+      <h2 data-hi>बाद में पता चला, यहाँ लग ही नहीं सकता</h2>
+      <h2 data-en>Found out later — it can't be installed here</h2>
+      <div class="cause-sub" data-hi>payment पहले लिया, serviceability बाद में check की</div>
+      <div class="cause-sub" data-en>Payment was collected first; serviceability checked later</div>
+
+      <div class="section-h" data-hi>ग्राहक क्या कहते हैं</div>
+      <div class="section-h" data-en>What customers actually say</div>
+      <div class="verbatim" data-hi>
+        अब बता रहा है कि नहीं लग पाएगा?
+        <span class="verbatim-attr">— booking और payment के बाद G2 fail होने पर</span>
+      </div>
+      <div class="verbatim" data-en>
+        Ab bata raha hai ki nahi lag payega?
+        <span class="verbatim-attr">— After booking and payment, when G2 check fails</span>
+      </div>
+
+      <div class="cause-stat">
+        <div class="big">19</div>
+        <div class="meta">
+          <strong data-hi>3% रद्दीकरण · payment के बाद G2 fail</strong>
+          <strong data-en>3% of cancellations · G2 fail after payment</strong>
+          <span data-hi>यह Theme 1 (serviceability) के साथ link है</span>
+          <span data-en>Linked to Theme 1 (serviceability)</span>
+        </div>
+      </div>
+
+      <div class="impact">
+        <div class="impact-icon">📍</div>
+        <div class="impact-text" data-hi>journey में जगह — <strong>booking के तुरंत बाद, G2 check पर</strong>। पैसा हाथ में आ चुका है, और अब हम ग्राहक से कह रहे हैं कि यह तो हो ही नहीं सकता।</div>
+        <div class="impact-text" data-en>Funnel stage — <strong>right after booking, at G2 check</strong>. Money has been collected; now we're telling the customer it can't actually happen.</div>
+      </div>
+
+      <div class="why">
+        <div class="section-h" style="margin-top:0" data-hi>"क्यों?"</div>
+        <div class="section-h" style="margin-top:0" data-en>"Why?"</div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों रद्द?</strong> G2 check fail हुआ — पता चला कि area में service नहीं दे सकते।</div><div class="text" data-en><strong>Why cancel?</strong> G2 check failed — we can't service the area.</div></div>
+        <div class="why-step"><div class="arrow">→</div><div class="text" data-hi><strong>क्यों इतनी देर से पता चला?</strong> payment booking से पहले लिया जाता है, serviceability check बाद में होता है।</div><div class="text" data-en><strong>Why discovered so late?</strong> Payment is collected before booking; serviceability check happens after.</div></div>
+        <div class="why-root">
+          <div class="label" data-hi>cross-theme · Theme 1 का काम</div>
+          <div class="label" data-en>Cross-theme · Owned by Theme 1</div>
+          <div class="text" data-hi>यह Theme 1 (serviceability) को flag है। हमारे theme का solution नहीं है, पर हमारी journey पर पूरी छाप छोड़ता है।</div>
+          <div class="text" data-en>Flagged to Theme 1 (serviceability). Not owned by our theme, but it leaves a mark on our journey.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="section closing" id="close">
+    <div class="eyebrow">
+      <span data-hi>निष्कर्ष</span><span data-en>The takeaway</span>
+    </div>
+    <h2 data-hi>चार वजहें — एक common सच</h2>
+    <h2 data-en>Four causes — one common truth</h2>
+    <p class="lead" data-hi>
+      ग्राहक हमसे ज़्यादा कुछ नहीं चाहते। वो चाहते हैं कि <strong>जो वादा किया, वो पूरा हो</strong>। और अगर कुछ टूटे, तो कोई एक जगह उन्हें सच बताए। हमारा system उन्हें यह दोनों चीज़ें नहीं दे पा रहा — और यही हर रद्दीकरण की जड़ है।
+    </p>
+    <p class="lead" data-en>
+      Customers aren't asking for much. They want the <strong>promise we made to be kept</strong>. And if something breaks, they want one place that tells them the truth. Our system isn't giving them either — and that is the root of every cancellation.
+    </p>
+    <div class="signature" data-hi>Install Funnel Task Force · थीम 4: Post-Booking Comms & UX · अप्रैल 2026 · Owner: Shiva</div>
+    <div class="signature" data-en>Install Funnel Task Force · Theme 4: Post-Booking Comms & UX · April 2026 · Owner: Shiva</div>
+  </section>
+
+</div>
+
+<script>
+function setLang(lang){
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('lang-hi').classList.toggle('active', lang==='hi');
+  document.getElementById('lang-en').classList.toggle('active', lang==='en');
+  try{ localStorage.setItem('rca-lang', lang); }catch(e){}
+}
+
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('theme-btn').textContent = next === 'light' ? '🌙' : '☀️';
+  try{ localStorage.setItem('rca-theme', next); }catch(e){}
+}
+
+(function(){
+  try{
+    const savedLang = localStorage.getItem('rca-lang');
+    if(savedLang) setLang(savedLang);
+    const savedTheme = localStorage.getItem('rca-theme');
+    if(savedTheme){
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme-btn').textContent = savedTheme === 'light' ? '🌙' : '☀️';
+    } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('theme-btn').textContent = '☀️';
+    }
+  }catch(e){}
+})();
+
+window.addEventListener('scroll', function(){
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, {passive:true});
+</script>
+
+</body>
+</html>
